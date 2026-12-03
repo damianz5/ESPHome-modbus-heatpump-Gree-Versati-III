@@ -41,21 +41,33 @@ esp32:
   framework:
     type: arduino
 
+# Enable logging
 logger:
 captive_portal:
+# Enable Home Assistant API
 api:
   encryption:
-    key: "1k0OjFSddafHxtX4c5YzpeTwmWfc4X9aqgsVKzS2ntI="
-    
+    key: "zzzzzz"
+
 ota:
-  password: "af492f27651e0694487dedbdb60e136e"
+  - platform: esphome
+    password: "xxxxxxxx"
 
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
 
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Pompa485 Fallback Hotspot"
+    password: "xxxxxxxxxx"
+
 web_server:
   port: 80
+  auth:
+    username: !secret device_name_web_username
+    password: !secret device_name_web_password
+
 
 uart:
   id: mod_bus
@@ -669,21 +681,6 @@ number:
 
   - platform: modbus_controller
     modbus_controller_id: versati3
-    name: "versati_43_power_limit_set"
-    address: 43
-    unit_of_measurement: "kW" 
-    value_type: S_WORD
-    entity_category: config
-    step: 1    
-    min_value: 0
-    max_value: 10
-    mode: slider   
-      # last: 42 
-      # Actual value:0～10 Kw
-      # Default :3 Kw
-
-  - platform: modbus_controller
-    modbus_controller_id: versati3
     name: "versati_44_error_reset_1=clear"
     address: 44
     value_type: S_WORD
@@ -700,13 +697,27 @@ number:
 
 
 sensor:
+    # 43 power limit: tylko odczyt (rejestr w 0,1 kW, np. 30 = 3,0 kW). Zapis z HA celowo wyłączony.
+  - platform: modbus_controller
+    modbus_controller_id: versati3
+    name: "versati_43_power_limit"
+    address: 43
+    unit_of_measurement: "kW"
+    register_type: holding
+    value_type: S_WORD
+    entity_category: diagnostic
+    accuracy_decimals: 1
+    filters:
+    - multiply: 0.1
+      # Actual value: 0～10 kW, Default: 3 kW
+
   - platform: modbus_controller
     modbus_controller_id: versati3
     id: versati_117_unit_status_number
     name: versati_117_unit_status_number
     address: 117
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     on_value:
       then:
         - lambda: |-
@@ -731,7 +742,7 @@ sensor:
     address: 118
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -742,7 +753,7 @@ sensor:
     address: 119
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -753,7 +764,7 @@ sensor:
     address: 120
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -764,7 +775,7 @@ sensor:
     address: 121
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -775,7 +786,7 @@ sensor:
     address: 122
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -786,7 +797,7 @@ sensor:
     address: 123
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -797,7 +808,7 @@ sensor:
     address: 124
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -808,7 +819,7 @@ sensor:
     address: 125
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -819,7 +830,7 @@ sensor:
     address: 126
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -830,7 +841,7 @@ sensor:
     address: 127
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -841,7 +852,7 @@ sensor:
     address: 128
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -852,7 +863,7 @@ sensor:
     address: 129
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1    
@@ -863,7 +874,7 @@ sensor:
     address: 130
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -874,7 +885,7 @@ sensor:
     address: 131
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1
     filters:
     - multiply: 0.1
@@ -885,7 +896,7 @@ sensor:
     name: versati_132_thermostat_status_number
     address: 132
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1 
     on_value:
       then:
@@ -910,7 +921,7 @@ sensor:
     address: 133
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1 
     filters:
     - multiply: 0.001    
@@ -921,7 +932,7 @@ sensor:
     address: 134
     unit_of_measurement: "h" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1 
 
   - platform: modbus_controller
@@ -930,7 +941,7 @@ sensor:
     name: "versati_135_disinfection_status_number"
     address: 135
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1 
     on_value:
       then:
@@ -956,7 +967,7 @@ sensor:
     address: 136
     unit_of_measurement: "s" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1 
 
   - platform: modbus_controller
@@ -965,7 +976,7 @@ sensor:
     address: 137
     unit_of_measurement: "°C" 
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     accuracy_decimals: 1 
 
   - platform: modbus_controller
@@ -974,7 +985,7 @@ sensor:
     address: 142
     unit_of_measurement: "Hz" 
     register_type: holding
-    value_type: U_WORD    
+    value_type: S_WORD    
 
   - platform: modbus_controller
     modbus_controller_id: versati3
@@ -982,7 +993,7 @@ sensor:
     address: 143
     unit_of_measurement: "Hz" 
     register_type: holding
-    value_type: U_WORD    
+    value_type: S_WORD 
 ```    
 
 ## Lovelace config:
