@@ -8,7 +8,7 @@ In this case it is about connecting a Gree Versati III 10kw heat pump.
 ## Info:
 - use only shielded cable, otherwise the error "Modbus CRC Check Failed!" may appear in the log.
 - put a 120 ohm resistor after the last connected device
-- modbus datasheet: [Gree Versati III](https://github.com/peca2345/ESPHome-modbus-heatpump-Gree-Versati-III/blob/main/modbus-versati-iii-en.pdf)
+- modbus datasheet: [Gree Versati III](./modbus-versati-iii-en.pdf)
 - you have to find out what the heatpump address is - default is 0x1
 - you also need to find out the serial port speed - default 9600
 - in ESPHome use the sensor class only for addresses that are read-only
@@ -21,14 +21,14 @@ In this case it is about connecting a Gree Versati III 10kw heat pump.
 - RS485/TTL converter: [SHOP](https://www.laskakit.cz/prevodnik-ttl-na-rs-485--max485/) 
 
 ## Schematic ESP32:
-![Schema](https://github.com/peca2345/ESPHome-modbus-heatpump-Gree-Versati-III/blob/main/IMG/schematic2.png?raw=true)
+![Schema](./IMG/schematic2.png?raw=true)
 
 ## Schematic ESP8266 - Wemos D1 mini:
-![Schema](https://github.com/peca2345/ESPHome-modbus-heatpump-Gree-Versati-III/blob/main/IMG/schematic_wemos.png?raw=true)
+![Schema](./IMG/schematic_wemos.png?raw=true)
 
 
 ## Lovelace:
-![lovelace](https://github.com/peca2345/ESPHome-modbus-heatpump-Gree-Versati-III/blob/main/IMG/lovelace3.png?raw=true)
+![lovelace](./IMG/lovelace3.png?raw=true)
 
 
 ## ESPHome code:
